@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+acme.json
+cf-acme.json
+**/acme.json
+**/*id_rsa
+**/*id_rsa.pub
+**/*.pem
+password.txt
+
+# Runtime data
+**/vw-data/
+**/etc-pihole/
+**/etc-dnsmasq.d/
+**/consume/
+**/export/
+**/duplicati/
+**/import/
+**/cloudflared/*.json
+**/backup-*/
+**/*.tgz
+**/*.sql
+**/*.bck
+
+# Local leftovers
+*.pre-explicit
+*.pre-upgrade
+.DS_Store
+Thumbs.db
