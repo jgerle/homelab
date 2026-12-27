@@ -51,9 +51,9 @@ Nicht in diesem Schritt: Dashboard absichern, Cloudflared reparieren, Netz umben
 
 ### B2. Registry inventarisieren
 
-- [ ] Klären, ob die Registry noch gebraucht wird
-- [ ] Wenn ja: Compose-Stack mit Volume-Namen, Pin, optional ohne öffentlichen Port 5000
-- [ ] Wenn nein: nur dokumentieren und später mit Freigabe stoppen, Volume nicht ungefragt löschen
+- [x] Klären, ob die Registry noch gebraucht wird (nein: leer, seit 2020 ungenutzt)
+- [x] Wenn ja: Compose-Stack mit Volume-Namen, Pin, optional ohne öffentlichen Port 5000 (entfällt)
+- [x] Wenn nein: nur dokumentieren und später mit Freigabe stoppen, Volume nicht ungefragt löschen — Container 27.12.2026 entfernt, siehe `docs/registry-entfernt.md`
 
 ### B3. Verbleibende Floating Tags
 
@@ -103,7 +103,7 @@ Erst nach stabilem Traefik-Betrieb, mit Nutzerfreigabe je Dienst:
 - [ ] Paperless 8000 und Duplicati 8200
 - [ ] TeslaMate 4000 und Grafana 3000
 - [ ] Samba 445 nur wenn der Scanner den Host-Port braucht, sonst bewusst behalten
-- [ ] Registry 5000
+- [x] Registry 5000 (Container entfernt 27.12.2026)
 - [ ] Traefik 8080
 
 Pi-hole 53 und Traefik 80/443 bleiben.

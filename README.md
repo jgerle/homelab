@@ -39,7 +39,6 @@ Aktive Stacks:
 | paperless | `/home/salatmann/paperless` | Dokumente; App, Redis, Samba, Duplicati | nur LAN und VPN |
 | teslamate | `/home/salatmann/teslamate` | Tesla-Daten; App, Postgres, Grafana, Mosquitto | nur LAN und VPN |
 | vaultwarden | `/home/salatmann/vaultwarden` | Passwortsafe | aus dem Internet, bis eine bessere iPhone-Lösung da ist |
-| registry | kein Compose | lokale Registry | Port 5000 auf allen Interfaces |
 
 ### Home Assistant — `192.168.5.79`
 
@@ -93,12 +92,6 @@ Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. 
 - Keine IP-Whitelist, weil der Safe vom iPhone aus dem Internet erreichbar sein soll
 - Noch kein eigenes Backup außer dem einmaligen Umbau-Archiv
 
-### Registry
-
-- Container `registry`, Image `registry:2` über alte Image-ID
-- Volume ohne sprechenden Namen
-- Kein Compose-Projekt
-
 ## Zielbild
 
 Git plus Docker Compose, ein Stack-Ordner pro Dienst. Kubernetes auf diesem Einzelhost nicht als erster Schritt.
@@ -114,7 +107,6 @@ homelab/
     paperless/
     teslamate/
     vaultwarden/
-    registry/          # nur falls die Registry bleiben soll
 ```
 
 Pro Stack:
@@ -140,14 +132,13 @@ Ausführlich: `docs/composer-arbeitskopie.md`.
 
 1. Die Stacks liegen noch nicht in `stacks/` in diesem Repo; Live-Daten bleiben in `/home/salatmann/<stack>`.
 2. Traefik ist live explizit umgebaut (`/home/salatmann/traefik`); steht noch nicht unter `stacks/` im Repo.
-3. Die Registry läuft ohne Compose.
-4. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
-5. Vaultwarden hat keine laufende Backup-Routine.
-6. Mehrere Dienste veröffentlichen Host-Ports zusätzlich zu Traefik.
-7. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
-8. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt.
-9. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` (Whoami bei Traefik ist gepinnt).
-10. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
+3. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
+4. Vaultwarden hat keine laufende Backup-Routine.
+5. Mehrere Dienste veröffentlichen Host-Ports zusätzlich zu Traefik.
+6. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
+7. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt (Registry-Volume optional, siehe `docs/registry-entfernt.md`).
+8. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` (Whoami bei Traefik ist gepinnt).
+9. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
 
 ## Betriebshinweise
 
