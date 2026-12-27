@@ -13,7 +13,7 @@ Dieses Repo soll die Docker-Stacks auf Host `service` wartbar machen: Git, expli
 - SSH: `salatmann@192.168.5.246`
 - Home Assistant: `192.168.5.79`, MCP falls verbunden
 - **Cursor-Workspace (dieses Repo):** `C:\Users\Jan\Documents\Dev\homelab` — Doku und Plan hier bearbeiten, per Git mit `origin` synchronisieren.
-- Server-Clone (Spiegel): `/home/salatmann/homelab` auf `service` — nach Push vom PC mit `git pull` aktualisieren.
+- Server-Clone (Spiegel): `/home/salatmann/homelab` auf `service` — **nach jedem erfolgreichen `git push` vom PC sofort** auf dem Host `git pull` ausführen (siehe unten).
 - Live-Stacks heute noch unter `/home/salatmann/<stack>`
 
 **Arbeitsmodell (A2):** Repo-Dateien im **lokalen Clone**; **`docker compose`** und Live-Stack-Ordner weiterhin per **SSH** auf dem Docker-Host.
@@ -36,6 +36,13 @@ Solange die Stacks nicht ins Repo verschoben sind, Compose-Änderungen am Live-O
 - Paperless und TeslaMate bleiben per Traefik auf LAN/VPN beschränkt.
 - Nach jeder Änderung prüfen: Containerstatus, Logs, HTTP/DNS soweit relevant.
 - Git-Commit nur, wenn der Nutzer das verlangt.
+- Nach **jedem** erfolgreichen `git push` zu `origin` auf dem PC den Server-Clone aktualisieren (Pflicht, nicht optional):
+
+  ```text
+  ssh salatmann@192.168.5.246 git -C /home/salatmann/homelab pull --ff-only origin main
+  ```
+
+  Schlägt der Pull fehl (Konflikt, lokale Änderungen auf dem Server), Konflikt auflösen; keine parallelen Doku-Edits nur auf dem Server.
 - Nicht den ganzen Plan auf einmal umsetzen.
 
 ## Compose-Konvention

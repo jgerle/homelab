@@ -122,7 +122,7 @@ Pro Stack:
 - Sitzung nur als **lokaler** Agent auf dem Windows-PC im LAN, nicht als Cloud-Agent.
 - **Workspace:** `C:\Users\Jan\Documents\Dev\homelab` (dieses Git-Repo).
 - **`docker compose` und Live-Stacks:** weiter per **SSH** auf `salatmann@192.168.5.246` unter `/home/salatmann/<stack>` (bis Phase C).
-- Server-Clone zum Pull nach Push: `/home/salatmann/homelab` auf `service`.
+- Nach jedem `git push`: auf `service` `git pull` in `/home/salatmann/homelab` (Agent-Pflicht, siehe `AGENTS.md`).
 - Zugriff prüfen: `scripts/verify-agent-access.sh` auf dem Host oder per SSH vom PC.
 - Home Assistant optional über MCP vom PC (`192.168.5.79`).
 

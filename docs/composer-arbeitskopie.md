@@ -15,7 +15,14 @@ Stand: 27.12.2026
 | `docker compose` | immer auf `service` per SSH |
 | Home Assistant | `192.168.5.79`, optional MCP vom Windows-PC |
 
-Repo-Änderungen: lokal committen und nach `origin` pushen; auf dem Host bei Bedarf `git pull` in `/home/salatmann/homelab`. Keine `.env` und keine Datenordner im Git (siehe `.gitignore`).
+Repo-Änderungen: lokal committen und nach `origin` pushen; **danach immer** auf dem Host pullen:
+
+```powershell
+git push origin main
+ssh salatmann@192.168.5.246 git -C /home/salatmann/homelab pull --ff-only origin main
+```
+
+Keine `.env` und keine Datenordner im Git (siehe `.gitignore`).
 
 ### Clone auf Windows (aktiv)
 
