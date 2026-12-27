@@ -1,4 +1,4 @@
-# Plan
+﻿# Plan
 
 Schrittweise Umsetzung mit Composer. Ein Schritt nach dem anderen. Nach jedem Schritt prüfen und hier abhaken.
 
@@ -24,9 +24,9 @@ Ergebnis: Composer kann im Repo arbeiten, ohne Secrets zu riskieren.
 
 ### A2. Arbeitskopie für Composer
 
-- [ ] Entscheiden und dokumentieren, ob Composer per SSH auf dem Server arbeitet oder einen lokalen Clone auf dem Windows-PC nutzt
-- [ ] Wenn Clone: Repo ohne `.env` und ohne Datenordner klonen
-- [ ] Zugriff prüfen: SSH, `docker compose`, optional HA-MCP
+- [x] Entscheiden und dokumentieren, ob Composer per SSH auf dem Server arbeitet oder einen lokalen Clone auf dem Windows-PC nutzt
+- [x] Wenn Clone: Repo ohne `.env` und ohne Datenordner klonen (optional dokumentiert; Primärmodell SSH auf dem Host)
+- [x] Zugriff prüfen: SSH, `docker compose`, optional HA-MCP
 
 Ergebnis: Der Agent erreicht Host und Repo lokal.
 

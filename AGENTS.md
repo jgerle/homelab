@@ -15,6 +15,10 @@ Dieses Repo soll die Docker-Stacks auf Host `service` wartbar machen: Git, expli
 - Repo auf dem Server: `/home/salatmann/homelab`
 - Live-Stacks heute noch unter `/home/salatmann/<stack>`
 
+**Arbeitsmodell (A2):** Dateien im Repo und Compose-Befehle laufen über **SSH auf dem Docker-Host**. Ein optionaler Git-Clone auf dem Windows-PC ist nur zum Lesen oder für manuelle Doku-Syncs gedacht, nicht Pflicht.
+
+Details und Zugriffsprüfung: `docs/composer-arbeitskopie.md`, Skript `scripts/verify-agent-access.sh`.
+
 Solange die Stacks nicht ins Repo verschoben sind, Compose-Änderungen am Live-Ordner machen und die Dateien erst im vorgesehenen Plan-Schritt nach `stacks/` übernehmen.
 
 ## Harte Regeln

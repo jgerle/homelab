@@ -1,4 +1,4 @@
-# homelab
+﻿# homelab
 
 Dokumentation und später Infrastructure-as-Code für das Heimnetz und den Docker-Host.
 
@@ -125,10 +125,21 @@ Pro Stack:
 - relative Bind-Mounts
 - Traefik-Netz vorerst weiter `traefik_traefik-net`, bis Traefik selbst umgebaut ist
 
+## Composer (Local Agent)
+
+- Sitzung nur als **lokaler** Agent auf dem Windows-PC im LAN, nicht als Cloud-Agent.
+- Kanonisches Repo und `docker compose` über **SSH** auf `salatmann@192.168.5.246`.
+- Arbeits- und Live-Pfade: Repo `/home/salatmann/homelab`, Stacks weiter `/home/salatmann/<stack>` bis Phase C.
+- Optional: `git clone https://github.com/jgerle/homelab.git` auf dem PC — ohne `.env` und ohne Daten (siehe `.gitignore`).
+- Zugriff erneut prüfen: `scripts/verify-agent-access.sh` auf dem Host oder per SSH vom PC.
+- Home Assistant optional über MCP vom PC (`192.168.5.79`).
+
+Ausführlich: `docs/composer-arbeitskopie.md`.
+
 ## Was an Infrastruktur noch fehlt
 
-1. Die Stacks liegen noch nicht in diesem Repo. `/home/salatmann/homelab` hat nur Git und README.
-2. `.gitignore` fehlt. Ohne die Datei würden `.env`, `acme.json`, Datenordner und Backups leicht mit committed.
+1. Die Stacks liegen noch nicht in `stacks/` in diesem Repo; Live-Daten bleiben in `/home/salatmann/<stack>`.
+2. Repo-Dateien `.gitignore`, `AGENTS.md`, `PLAN.md` noch nicht committed (lokal auf dem Host vorhanden).
 3. Traefik ist der letzte aktive Compose-Stack ohne explizite Namen und ohne `.env`. Der Tunnel-Token steht noch in der Compose-Datei.
 4. Die Registry läuft ohne Compose.
 5. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
@@ -137,8 +148,7 @@ Pro Stack:
 8. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
 9. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt.
 10. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` und `traefik/whoami`.
-11. Ein lokaler Clone auf dem Windows-PC fehlt, falls Composer nicht direkt auf dem Docker-Host arbeitet. Cloud-Agenten erreichen `192.168.5.0/24` nicht.
-12. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
+11. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
 
 ## Betriebshinweise
 
