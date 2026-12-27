@@ -78,8 +78,8 @@ Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. 
 ### TeslaMate
 
 - App und Grafana `4.6.0`
-- Postgres `postgres:17` (laufend 17.12), Volume `teslamate_teslamate-db`
-- Mosquitto `eclipse-mosquitto:2` (laufend 2.1.4)
+- Postgres `postgres:17.12`, Volume `teslamate_teslamate-db`
+- Mosquitto `eclipse-mosquitto@sha256:fa12172…` (Version 2.1.4)
 - Collation der Datenbank auf 2.41 gebracht
 - UI und Grafana über Traefik, LAN-Whitelist
 - Host-Ports 4000 und 3000 sind noch veröffentlicht
@@ -137,7 +137,7 @@ Ausführlich: `docs/composer-arbeitskopie.md`.
 5. Mehrere Dienste veröffentlichen Host-Ports zusätzlich zu Traefik.
 6. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
 7. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt (Registry-Volume optional, siehe `docs/registry-entfernt.md`).
-8. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` (Whoami bei Traefik ist gepinnt).
+8. Floating Tags: keine mehr bei TeslaMate DB/Mosquitto; ggf. noch andere Images beim Aufräumen prüfen.
 9. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
 
 ## Betriebshinweise

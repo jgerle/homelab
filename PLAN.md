@@ -57,9 +57,9 @@ Nicht in diesem Schritt: Dashboard absichern, Cloudflared reparieren, Netz umben
 
 ### B3. Verbleibende Floating Tags
 
-- [ ] TeslaMate Postgres von `postgres:17` auf die laufende Patch-Version pinnen, aktuell 17.12
-- [ ] Mosquitto von `eclipse-mosquitto:2` auf `2.1.4` oder die dann laufende 2.1.x pinnen
-- [ ] Recreate und Health prüfen
+- [x] TeslaMate Postgres von `postgres:17` auf die laufende Patch-Version pinnen, aktuell 17.12
+- [x] Mosquitto von `eclipse-mosquitto:2` auf `2.1.4` oder die dann laufende 2.1.x pinnen (Digest `sha256:fa12172…`, Tag `2.1.4` existiert nicht auf Hub)
+- [x] Recreate und Health prüfen
 
 Kein PostgreSQL-Major-Upgrade in diesem Schritt.
 
