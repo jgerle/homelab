@@ -67,10 +67,10 @@ Kein PostgreSQL-Major-Upgrade in diesem Schritt.
 
 ### C1. Stack-Ordner anlegen
 
-- [ ] `stacks/traefik`, `stacks/pihole`, `stacks/paperless`, `stacks/teslamate`, `stacks/vaultwarden`
-- [ ] Nur Compose, `.env.example`, nicht geheime Config wie `dynamic_conf.yml`
-- [ ] Daten, `.env`, `acme.json`, Keys, Backups bleiben außerhalb von Git
-- [ ] `.gitignore` muss das absichern
+- [x] `stacks/traefik`, `stacks/pihole`, `stacks/paperless`, `stacks/teslamate`, `stacks/vaultwarden`
+- [x] Nur Compose, `.env.example`, nicht geheime Config wie `dynamic_conf.yml`
+- [x] Daten, `.env`, `acme.json`, Keys, Backups bleiben außerhalb von Git
+- [x] `.gitignore` muss das absichern (`dynamic_conf.yml`, `cloudflared/config.yml` ergänzt)
 
 ### C2. Live-Betrieb auf Repo-Pfade umstellen
 

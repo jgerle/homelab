@@ -1,0 +1,90 @@
+name: paperless
+
+services:
+  broker:
+    container_name: paperless-redis
+    image: redis:7.4.12
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+    networks:
+      - paperless
+
+  webserver:
+    container_name: paperless
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
+    restart: unless-stopped
+    depends_on:
+      - broker
+    ports:
+      - "${PAPERLESS_PORT:-8000}:8000"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - data:/usr/src/paperless/data
+      - media:/usr/src/paperless/media
+      - ./export:/usr/src/paperless/export
+      - ./consume:/usr/src/paperless/consume
+    env_file: .env
+    labels:
+      - traefik.http.services.paperless.loadbalancer.server.port=8000
+      - traefik.http.routers.paperless.rule=Host(`${PAPERLESS_HOST}`)
+      - traefik.http.routers.paperless.tls.certresolver=le
+      - traefik.http.routers.paperless.entrypoints=websecure
+      - traefik.http.routers.paperless.middlewares=ah10-ipwhitelist
+      - traefik.docker.network=traefik_traefik-net
+    networks:
+      - traefik_traefik-net
+      - paperless
+
+  samba:
+    container_name: samba
+    image: dockurr/samba:4.25.4
+    restart: always
+    environment:
+      NAME: consume
+      USER: ${SAMBA_USER}
+      PASS: ${SAMBA_PASS}
+    ports:
+      - "445:445"
+    volumes:
+      - ./consume:/storage
+    networks:
+      - paperless
+
+  duplicati:
+    container_name: duplicati
+    image: duplicati/duplicati:2.4.1.2-stable
+    restart: unless-stopped
+    privileged: true
+    environment:
+      DUPLICATI__WEBSERVICE_PASSWORD: ${DUPLICATI__WEBSERVICE_PASSWORD}
+      USAGEREPORTER_Duplicati_LEVEL: none
+      DUPLICATI_HOME: /duplicati
+      SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY}
+    ports:
+      - "8200:8200"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./duplicati:/duplicati
+      - data:/paperless/data
+      - media:/paperless/media
+      - ./paperless_id_rsa:/root/.ssh/id_rsa:ro
+      - ./paperless_id_rsa.pub:/root/.ssh/id_rsa.pub:ro
+    networks:
+      - paperless
+
+networks:
+  traefik_traefik-net:
+    name: traefik_traefik-net
+    external: true
+  paperless:
+    name: paperless_paperless
+
+volumes:
+  data:
+    name: paperless_data
+  media:
+    name: paperless_media
+  redisdata:
+    name: paperless_redisdata

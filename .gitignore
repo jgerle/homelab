@@ -8,6 +8,8 @@
 acme.json
 cf-acme.json
 **/acme.json
+**/dynamic_conf.yml
+**/cloudflared/config.yml
 **/*id_rsa
 **/*id_rsa.pub
 **/*.pem

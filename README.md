@@ -130,7 +130,7 @@ Ausführlich: `docs/composer-arbeitskopie.md`.
 
 ## Was an Infrastruktur noch fehlt
 
-1. Die Stacks liegen noch nicht in `stacks/` in diesem Repo; Live-Daten bleiben in `/home/salatmann/<stack>`.
+1. `stacks/` enthält Compose-Vorlagen (C1); Live-Betrieb läuft noch aus `/home/salatmann/<stack>` bis C2.
 2. Traefik ist live explizit umgebaut (`/home/salatmann/traefik`); steht noch nicht unter `stacks/` im Repo.
 3. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
 4. Vaultwarden hat keine laufende Backup-Routine.

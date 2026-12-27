@@ -1,0 +1,106 @@
+name: teslamate
+
+services:
+  teslamate:
+    container_name: teslamate
+    image: teslamate/teslamate:4.6.0
+    restart: always
+    environment:
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASS: ${DATABASE_PASS}
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_HOST: ${DATABASE_HOST}
+      MQTT_HOST: ${MQTT_HOST}
+      CHECK_ORIGIN: ${CHECK_ORIGIN}
+      TZ: ${TZ}
+    ports:
+      - "${TM_PORT}:4000"
+    volumes:
+      - ./import:/opt/app/import
+    cap_drop:
+      - all
+    labels:
+      - traefik.http.services.teslamate.loadbalancer.server.port=4000
+      - traefik.http.routers.teslamate.rule=Host(`${TM_HOST}`)
+      - traefik.http.routers.teslamate.tls.certresolver=le
+      - traefik.http.routers.teslamate.entrypoints=websecure
+      - traefik.http.routers.teslamate.middlewares=ah10-ipwhitelist
+      - traefik.docker.network=traefik_traefik-net
+    networks:
+      - traefik_traefik-net
+      - teslamate
+    depends_on:
+      - database
+      - mosquitto
+
+  database:
+    container_name: teslamate-database
+    image: postgres:17.12
+    restart: always
+    environment:
+      POSTGRES_USER: ${DATABASE_USER}
+      POSTGRES_PASSWORD: ${DATABASE_PASS}
+      POSTGRES_DB: ${DATABASE_NAME}
+    volumes:
+      - teslamate-db:/var/lib/postgresql/data
+    networks:
+      - teslamate
+
+  grafana:
+    container_name: teslamate-grafana
+    image: teslamate/grafana:4.6.0
+    restart: always
+    environment:
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASS: ${DATABASE_PASS}
+      DATABASE_NAME: ${DATABASE_NAME}
+      DATABASE_HOST: ${DATABASE_HOST}
+      GF_SERVER_DOMAIN: ${GRAFANA_HOST}
+    ports:
+      - "${GRAFANA_PORT}:3000"
+    volumes:
+      - teslamate-grafana-data:/var/lib/grafana
+    labels:
+      - traefik.http.services.tmgrafana.loadbalancer.server.port=3000
+      - traefik.http.routers.tmgrafana.rule=Host(`${GRAFANA_HOST}`)
+      - traefik.http.routers.tmgrafana.tls.certresolver=le
+      - traefik.http.routers.tmgrafana.entrypoints=websecure
+      - traefik.http.routers.tmgrafana.middlewares=ah10-ipwhitelist
+      - traefik.docker.network=traefik_traefik-net
+    networks:
+      - traefik_traefik-net
+      - teslamate
+    depends_on:
+      - database
+
+  mosquitto:
+    container_name: teslamate-mosquitto
+    image: eclipse-mosquitto@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+    restart: always
+    command: mosquitto -c /mosquitto-no-auth.conf
+    volumes:
+      - mosquitto-conf:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    networks:
+      - teslamate
+
+networks:
+  traefik_traefik-net:
+    name: traefik_traefik-net
+    external: true
+  teslamate:
+    name: teslamate_teslamate
+
+volumes:
+  teslamate-db:
+    name: teslamate_teslamate-db
+  teslamate-grafana-data:
+    name: teslamate_teslamate-grafana-data
+  mosquitto-conf:
+    name: teslamate_mosquitto-conf
+  mosquitto-data:
+    name: teslamate_mosquitto-data
+  mosquitto-log:
+    name: teslamate_mosquitto-log

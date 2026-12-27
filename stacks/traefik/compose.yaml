@@ -1,0 +1,71 @@
+name: traefik
+
+services:
+  traefik:
+    image: traefik:3.7.16
+    container_name: traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - --core.defaultrulesyntax=v2
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --providers.docker=true
+      - --providers.file.filename=/dynamic_conf.yml
+      - --api.insecure
+      - --certificatesresolvers.le.acme.email=${ACME_EMAIL}
+      - --certificatesresolvers.le.acme.storage=/acme.json
+      - --certificatesresolvers.le.acme.tlschallenge=true
+      - --accesslog=true
+      - --serverstransport.insecureskipverify=true
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./acme.json:/acme.json
+      - ./dynamic_conf.yml:/dynamic_conf.yml
+    labels:
+      - traefik.http.routers.http-catchall.rule=hostregexp(`{host:.+}`)
+      - traefik.http.routers.http-catchall.entrypoints=web
+      - traefik.http.routers.http-catchall.middlewares=redirect-to-https
+      - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+      - traefik.http.middlewares.ah10-ipwhitelist.ipwhitelist.sourcerange=192.168.5.0/24, 192.168.6.0/24
+    networks:
+      - traefik-net
+
+  tunnel:
+    container_name: cloudflared-tunnel
+    image: cloudflare/cloudflared:2026.5.2
+    restart: unless-stopped
+    command: tunnel --config /etc/cloudflared/config.yml run
+    env_file: .env
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    labels:
+      - traefik.enable=false
+    volumes:
+      - ./cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+    networks:
+      - traefik-net
+
+  whoami_app:
+    image: traefik/whoami@sha256:c4717a8d1f0134a7444e24f881160e033991f23027c6c5a9a3f8fd22e70d1d44
+    container_name: whoami_service_instance
+    restart: unless-stopped
+    networks:
+      - traefik-net
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.whoami-app-router.rule=Host(`whoami.atarimae.de`)
+      - traefik.http.routers.whoami-app-router.entrypoints=websecure
+      - traefik.http.routers.whoami-app-router.tls.certresolver=le
+      - traefik.http.routers.whoami-app-router.service=whoami-app-service
+      - traefik.http.services.whoami-app-service.loadbalancer.server.port=80
+
+networks:
+  traefik-net:
+    name: traefik_traefik-net
