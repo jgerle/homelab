@@ -49,8 +49,8 @@ Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. 
 
 ### Traefik
 
-- Image `traefik:3.7.16`, Cloudflared `2026.5.2`, Whoami ungepinnt
-- Compose noch `docker-compose.yaml`, Netz intern `traefik-net`, Docker-Name `traefik_traefik-net`
+- Image `traefik:3.7.16`, Cloudflared `2026.5.2`, Whoami per Digest gepinnt
+- Explizite `compose.yaml`, Netz `traefik_traefik-net`, Secrets in `.env`
 - Datei-Konfiguration: `dynamic_conf.yml`
 - Zertifikate: `acme.json` (nicht ins Git)
 - Dashboard/API auf Port 8080 mit `--api.insecure`
@@ -123,15 +123,15 @@ Pro Stack:
 - gepinnte Image-Tags
 - `.env.example` im Git, echte `.env` nur auf dem Server
 - relative Bind-Mounts
-- Traefik-Netz vorerst weiter `traefik_traefik-net`, bis Traefik selbst umgebaut ist
+- Traefik-Netz vorerst weiter `traefik_traefik-net` (stabiler Docker-Name für alle Stacks)
 
 ## Composer (Local Agent)
 
 - Sitzung nur als **lokaler** Agent auf dem Windows-PC im LAN, nicht als Cloud-Agent.
-- Kanonisches Repo und `docker compose` über **SSH** auf `salatmann@192.168.5.246`.
-- Arbeits- und Live-Pfade: Repo `/home/salatmann/homelab`, Stacks weiter `/home/salatmann/<stack>` bis Phase C.
-- Optional: `git clone https://github.com/jgerle/homelab.git` auf dem PC — ohne `.env` und ohne Daten (siehe `.gitignore`).
-- Zugriff erneut prüfen: `scripts/verify-agent-access.sh` auf dem Host oder per SSH vom PC.
+- **Workspace:** `C:\Users\Jan\Documents\Dev\homelab` (dieses Git-Repo).
+- **`docker compose` und Live-Stacks:** weiter per **SSH** auf `salatmann@192.168.5.246` unter `/home/salatmann/<stack>` (bis Phase C).
+- Server-Clone zum Pull nach Push: `/home/salatmann/homelab` auf `service`.
+- Zugriff prüfen: `scripts/verify-agent-access.sh` auf dem Host oder per SSH vom PC.
 - Home Assistant optional über MCP vom PC (`192.168.5.79`).
 
 Ausführlich: `docs/composer-arbeitskopie.md`.
@@ -139,16 +139,15 @@ Ausführlich: `docs/composer-arbeitskopie.md`.
 ## Was an Infrastruktur noch fehlt
 
 1. Die Stacks liegen noch nicht in `stacks/` in diesem Repo; Live-Daten bleiben in `/home/salatmann/<stack>`.
-2. Repo-Dateien `.gitignore`, `AGENTS.md`, `PLAN.md` noch nicht committed (lokal auf dem Host vorhanden).
-3. Traefik ist der letzte aktive Compose-Stack ohne explizite Namen und ohne `.env`. Der Tunnel-Token steht noch in der Compose-Datei.
-4. Die Registry läuft ohne Compose.
-5. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
-6. Vaultwarden hat keine laufende Backup-Routine.
-7. Mehrere Dienste veröffentlichen Host-Ports zusätzlich zu Traefik.
-8. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
-9. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt.
-10. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` und `traefik/whoami`.
-11. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
+2. Traefik ist live explizit umgebaut (`/home/salatmann/traefik`); steht noch nicht unter `stacks/` im Repo.
+3. Die Registry läuft ohne Compose.
+4. Einheitliche Betriebsbefehle fehlen: Backup, Pull, Up, Logs, Healthcheck.
+5. Vaultwarden hat keine laufende Backup-Routine.
+6. Mehrere Dienste veröffentlichen Host-Ports zusätzlich zu Traefik.
+7. Das Traefik-Dashboard auf 8080 ist ohne Auth erreichbar.
+8. Alte Compose-Projekte, ungenutzte Images, Volumes und Netze sind noch nicht inventarisiert und aufgeräumt.
+9. Floating Tags gibt es noch bei `postgres:17`, `eclipse-mosquitto:2` (Whoami bei Traefik ist gepinnt).
+10. Optional später: Ansible für Host-Pakete, Firewall und Backup-Timer. Nicht Teil der ersten Compose-Schritte.
 
 ## Betriebshinweise
 

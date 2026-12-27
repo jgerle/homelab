@@ -19,7 +19,7 @@ for d in "${STACKS[@]}"; do
   docker compose -f "$f" ps --status running | head -5
 done
 
-echo "== traefik (legacy filename) =="
-docker compose -f /home/salatmann/traefik/docker-compose.yaml ps --status running | head -5
+echo "== traefik (compose.yaml) =="
+docker compose -f /home/salatmann/traefik/compose.yaml ps --status running | head -5
 
 echo "OK"

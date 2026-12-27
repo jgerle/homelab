@@ -12,10 +12,11 @@ Dieses Repo soll die Docker-Stacks auf Host `service` wartbar machen: Git, expli
 - Cloud-Agenten erreichen `192.168.5.246` und `192.168.5.79` nicht.
 - SSH: `salatmann@192.168.5.246`
 - Home Assistant: `192.168.5.79`, MCP falls verbunden
-- Repo auf dem Server: `/home/salatmann/homelab`
+- **Cursor-Workspace (dieses Repo):** `C:\Users\Jan\Documents\Dev\homelab` — Doku und Plan hier bearbeiten, per Git mit `origin` synchronisieren.
+- Server-Clone (Spiegel): `/home/salatmann/homelab` auf `service` — nach Push vom PC mit `git pull` aktualisieren.
 - Live-Stacks heute noch unter `/home/salatmann/<stack>`
 
-**Arbeitsmodell (A2):** Dateien im Repo und Compose-Befehle laufen über **SSH auf dem Docker-Host**. Ein optionaler Git-Clone auf dem Windows-PC ist nur zum Lesen oder für manuelle Doku-Syncs gedacht, nicht Pflicht.
+**Arbeitsmodell (A2):** Repo-Dateien im **lokalen Clone**; **`docker compose`** und Live-Stack-Ordner weiterhin per **SSH** auf dem Docker-Host.
 
 Details und Zugriffsprüfung: `docs/composer-arbeitskopie.md`, Skript `scripts/verify-agent-access.sh`.
 

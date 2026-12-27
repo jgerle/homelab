@@ -2,7 +2,7 @@
 
 Schrittweise Umsetzung mit Composer. Ein Schritt nach dem anderen. Nach jedem Schritt prüfen und hier abhaken.
 
-Stand 27.12.2026: Pi-hole, TeslaMate, Paperless und Vaultwarden sind live schon weitgehend umgebaut. Traefik, Registry, Git-Übernahme und Betrieb fehlen noch.
+Stand 27.12.2026: Pi-hole, TeslaMate, Paperless, Vaultwarden und Traefik (live) sind explizit umgebaut. Registry, `stacks/`-Übernahme und Betrieb fehlen noch.
 
 ## Bereits erledigt
 
@@ -17,15 +17,15 @@ Stand 27.12.2026: Pi-hole, TeslaMate, Paperless und Vaultwarden sind live schon 
 
 ### A1. Repo-Dateien
 
-- [ ] `.gitignore`, `README.md`, `AGENTS.md`, `PLAN.md` sind der Startpunkt
-- [ ] `docs/` nur anlegen, wenn Inventur oder Betriebsbefehle sonst unübersichtlich werden
+- [x] `.gitignore`, `README.md`, `AGENTS.md`, `PLAN.md` sind der Startpunkt
+- [x] `docs/` nur anlegen, wenn Inventur oder Betriebsbefehle sonst unübersichtlich werden
 
 Ergebnis: Composer kann im Repo arbeiten, ohne Secrets zu riskieren.
 
 ### A2. Arbeitskopie für Composer
 
 - [x] Entscheiden und dokumentieren, ob Composer per SSH auf dem Server arbeitet oder einen lokalen Clone auf dem Windows-PC nutzt
-- [x] Wenn Clone: Repo ohne `.env` und ohne Datenordner klonen (optional dokumentiert; Primärmodell SSH auf dem Host)
+- [x] Wenn Clone: Repo ohne `.env` und ohne Datenordner klonen (`C:\Users\Jan\Documents\Dev\homelab`; Compose weiter per SSH)
 - [x] Zugriff prüfen: SSH, `docker compose`, optional HA-MCP
 
 Ergebnis: Der Agent erreicht Host und Repo lokal.
@@ -38,14 +38,14 @@ Jeder Schritt: Backup, Änderung, Recreate, Prüfung. Live-Ordner noch nicht ver
 
 Ordner: `/home/salatmann/traefik`
 
-- [ ] Backup von Compose, `dynamic_conf.yml`, `acme.json`, Cloudflared-Config
-- [ ] `compose.yaml` mit `name: traefik`
-- [ ] Netzname fest `traefik_traefik-net` (bisher Compose-Key `traefik-net`)
-- [ ] Relative Mounts statt absoluter Host-Pfade, wo möglich
-- [ ] Secrets nach `.env`, besonders Tunnel-Token und ACME-Mail
-- [ ] Images pinnen: `traefik:3.7.16`, `cloudflare/cloudflared:2026.5.2`, Whoami auf den laufenden Digest oder ein festes Tag
-- [ ] Alte `docker-compose.yaml` als `*.pre-explicit` behalten
-- [ ] Prüfen: HTTPS für Pi-hole, Paperless, TeslaMate, Vaultwarden, HA; HTTP→HTTPS; Zertifikate
+- [x] Backup von Compose, `dynamic_conf.yml`, `acme.json`, Cloudflared-Config
+- [x] `compose.yaml` mit `name: traefik`
+- [x] Netzname fest `traefik_traefik-net` (bisher Compose-Key `traefik-net`)
+- [x] Relative Mounts statt absoluter Host-Pfade, wo möglich
+- [x] Secrets nach `.env`, besonders Tunnel-Token und ACME-Mail
+- [x] Images pinnen: `traefik:3.7.16`, `cloudflare/cloudflared:2026.5.2`, Whoami auf den laufenden Digest oder ein festes Tag
+- [x] Alte `docker-compose.yaml` als `*.pre-explicit` behalten
+- [x] Prüfen: HTTPS für Pi-hole, Paperless, TeslaMate, Vaultwarden, HA; HTTP→HTTPS; Zertifikate
 
 Nicht in diesem Schritt: Dashboard absichern, Cloudflared reparieren, Netz umbenennen.
 
