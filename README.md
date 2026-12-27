@@ -11,7 +11,8 @@ Arbeitsstand: 27.12.2026. Die laufenden Compose-Stacks liegen noch in den Dienst
 - Gateway: `192.168.5.1`
 - DNS: `192.168.5.246` (Pi-hole)
 - VPN: `192.168.6.0/24` (UniFi L2TP)
-
+- Proxmox: `192.168.5.2` (VMs u.a. für service, UniFi und Home Assistant)
+  
 Weitere Geräte, die Traefik per Datei-Konfiguration erreicht:
 
 | Name | Adresse | Traefik-Host |
