@@ -11,17 +11,11 @@ Arbeitsstand: 27.12.2026. Die laufenden Compose-Stacks liegen noch in den Dienst
 - Gateway: `192.168.5.1`
 - DNS: `192.168.5.246` (Pi-hole)
 - VPN: `192.168.6.0/24` (UniFi L2TP)
-- Proxmox: `192.168.5.2` (VMs u.a. für service, UniFi und Home Assistant)
-  
-Weitere Geräte, die Traefik per Datei-Konfiguration erreicht:
-
-| Name | Adresse | Traefik-Host |
-|---|---|---|
-| UniFi Controller | `192.168.5.80:8443` | `ctrl.ah10.gerle.net` |
-| Home Assistant | `192.168.5.79:8123` | `hass.ah10.gerle.net` |
-| DTU | `192.168.5.166:80` | `dtu.ah10.gerle.net` |
 
 ## Hosts
+
+### Proxmox - `192.168.5.2`
+- VMs u.a. für service, UniFi und Home Assistant
 
 ### Docker-Host `service` — `192.168.5.246`
 
@@ -45,6 +39,12 @@ Aktive Stacks:
 
 Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. Gehört nicht zum Docker-Umbau auf `service`.
 
+http://192.168.5.148:8080/#/device/0/0xa4c1381db00ca734/exposes
+
+### Zigbee2MQTT: `192.168.5.148`
+
+- Debian Bullyseye auf Raspberry Pi
+
 ## Dienste im Detail
 
 ### Traefik
@@ -56,6 +56,14 @@ Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. 
 - Dashboard/API auf Port 8080 mit `--api.insecure`
 - Cloudflared ist eingerichtet, funktioniert laut Betrieb aber nicht zuverlässig
 - Middleware `ah10-ipwhitelist`: in `dynamic_conf.yml` nur `192.168.5.0/24`; in der Compose-Label-Definition zusätzlich VPN `192.168.6.0/24`
+
+Weitere Geräte, die Traefik per Datei-Konfiguration erreicht:
+
+| Name | Adresse | Traefik-Host |
+|---|---|---|
+| UniFi Controller | `192.168.5.80:8443` | `ctrl.ah10.gerle.net` |
+| Home Assistant | `192.168.5.79:8123` | `hass.ah10.gerle.net` |
+| DTU | `192.168.5.166:80` | `dtu.ah10.gerle.net` |
 
 ### Pi-hole
 
