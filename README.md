@@ -39,11 +39,10 @@ Aktive Stacks:
 
 Home Assistant OS mit HA, MQTT und TasmoAdmin. Steuerung zusätzlich über MCP. Gehört nicht zum Docker-Umbau auf `service`.
 
-http://192.168.5.148:8080/#/device/0/0xa4c1381db00ca734/exposes
-
 ### Zigbee2MQTT: `192.168.5.148`
 
 - Debian Bullyseye auf Raspberry Pi
+- http://192.168.5.148:8080/
 
 ## Dienste im Detail
 
